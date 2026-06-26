@@ -1,0 +1,43 @@
+swagger: "2.0"
+info:
+  title: "SMART on FHIR Secure Proxy Gateway"
+  version: "1.0.0"
+schemes:
+  - "https"
+produces:
+  - "application/json"
+
+paths:
+  /.well-known/smart-configuration:
+    get:
+      summary: "Get SMART configuration settings"
+      operationId: "getSmartConfig"
+      x-google-backend:
+        address: "https://mock.codes/200"
+      responses:
+        200:
+          description: "Successful configuration retrieval"
+
+  /Patient:
+    get:
+      summary: "Fetch patient resources safely"
+      operationId: "getPatientRecords"
+      x-google-backend:
+        address: "https://healthcare.googleapis.com/v1/projects/healthcare-dev-497314/locations/us-central1/datasets/dev-clinical-dataset/fhirStores/dev-fhir-core-store/fhir/Patient"
+      # This section tells the gateway to block access unless a valid token is supplied
+      security:
+        - firebase_auth: []
+      responses:
+        200:
+          description: "Successful access verification"
+
+# Define the security rule details
+securityDefinitions:
+  firebase_auth:
+    type: "oauth2"
+    authorizationUrl: ""
+    flow: "implicit"
+    # Tells the gateway who issued the token and where to look up the public verification keys
+    x-google-issuer: "https://securetoken.google.com/healthcare-dev-497314"
+    x-google-jwks_uri: "https://www.googleapis.com/identitytoolkit/v3/relyingparty/publicKeys?key=AIzaSyAt_5LJy6XiahF8tFbWLFd_98hwnauyPrE"
+    x-google-audiences: "healthcare-dev-497314"

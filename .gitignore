@@ -1,0 +1,11 @@
+# Ignore Terraform system caches and local state records
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# Ignore python credential environments and downloaded caches
+__pycache__/
+*.pyc
+.env
+application_default_credentials.json
